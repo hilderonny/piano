@@ -38,3 +38,4 @@ One file per decision: `NNNN-short-title.md` (four digits, no gaps, never renumb
 | [0014](0014-github-pages.md) | Published on GitHub Pages | accepted |
 | [0015](0015-microphone-first.md) | Microphone test comes before the game | accepted |
 | [0016](0016-staff-and-keys.md) | Notes are shown on a staff and on keys, with German names | accepted |
+| [0017](0017-landscape-light-only.md) | Landscape only, light look only | accepted |

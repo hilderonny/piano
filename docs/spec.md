@@ -31,6 +31,7 @@ Belohnt wird Können: keine Streaks, keine Tagesziele, kein Zufall, kein Verglei
 
 ## Technische Vorgaben
 - Web-App, offline nutzbar, installierbar. Zielgerät: iPhone mit Safari; andere aktuelle Handys sollen möglichst auch funktionieren.
+- Anzeige nur im Querformat und nur hell, kein Dunkelmodus.
 - Einfaches JavaScript ohne Framework und Build-Schritt, wie in zehnfinger.
 - Fortschritt nur lokal im Browser; Export und Import als Datei.
 - Veröffentlichung über GitHub Pages; das Mikrofon braucht eine HTTPS-Adresse.
