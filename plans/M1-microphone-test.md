@@ -33,4 +33,4 @@ Architecture index with two topic files, glossary, README, status.
 - [x] `npm run check` green
 - [x] Checked in the running app
 - [x] Docs and `docs/status.md` updated in the same commit
-- [ ] The owner has tried it on the iPhone at the keyboard
+- [x] The owner has tried it on the iPhone at the keyboard

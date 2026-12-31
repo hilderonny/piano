@@ -5,7 +5,7 @@ _Read at the start of every session, updated at the end (`/close-session`). Curr
 ## Milestones
 | # | Milestone | Plan | State |
 |---|---|---|---|
-| M1 | Microphone test on the iPhone: show the played note (0015) | [M1-microphone-test](../plans/M1-microphone-test.md) | in progress |
+| M1 | Microphone test on the iPhone: show the played note (0015) | [M1-microphone-test](../plans/M1-microphone-test.md) | done |
 | M2 | First playable lesson C to G with feedback per note | – | idea |
 | M3 | Five lessons: unlocking, stars, saved progress | – | idea |
 | M4 | First songs (public domain) | – | idea |
@@ -16,5 +16,5 @@ _Read at the start of every session, updated at the end (`/close-session`). Curr
 Only work list, every idea a row, in order (0005); `LL` stays last (0006). States: idea · planned · in progress · done.
 
 ## Now
-M1 is built and live at https://hilderonny.github.io/piano/ ; every green push to `main` deploys. Open: the owner tries it on the iPhone at the keyboard (last acceptance box). Only artificial tones in Chromium are tested so far; thresholds in `app/src/note-tracker.js` may need tuning. M2 is planned after that result.
+Live at https://hilderonny.github.io/piano/ ; every green push to `main` deploys. The owner confirmed on 2026-12-31 that recognition works on the iPhone. M2 is being planned: draft mockups in `plans/M2-mockups/`, waiting for approval.
 - Playwright is pinned to the cloud container's browser (1.63.0).
