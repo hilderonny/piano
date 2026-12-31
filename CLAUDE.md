@@ -1,14 +1,15 @@
 # CLAUDE.md – Piano
 
 ## Goal
-Piano learning game for all ages without prior knowledge: offline PWA on GitHub Pages, plain JavaScript. The phone (iPhone, Safari) lies on the keyboard and recognises played notes by microphone. Progress stays in the browser.
+Piano learning game for all ages without prior knowledge: offline PWA on GitHub Pages, ES modules with Vue (0018). The phone (iPhone, Safari) lies on the keyboard and recognises played notes by microphone. Progress stays in the browser.
 Authoritative product spec (German): `docs/spec.md`.
 
-**Start every session by reading `docs/status.md`.** Read other docs only when needed (doc map).
+**Start every session by reading `docs/status.md`.** Other docs only when needed.
 
 ## Commands
 ```
 npm run check    # must be green before a commit (pre-commit hook, CI)
+npm run dev      # http://localhost:8080/piano/
 ```
 
 ## Roles
@@ -28,12 +29,12 @@ Push directly to `main`, even if a branch is assigned; no pull requests unless a
 
 ## Rules
 - Every fact lives in one place; others reference it.
-- Domain logic is pure (no DOM, clock or randomness unless injected), tested without a browser.
+- Domain logic is pure (no DOM, clock or randomness unless injected), tested in Node.
 - A rule a test or hook can check is enforced there.
-- Language: English for everything Claude reads (code, docs, plans, skills, commits); German for UI, `README.md`, `docs/spec.md`. Terms: `docs/glossary.md`.
+- Language: English for everything Claude reads (code, docs, plans, skills, commits); German for UI, `README.md`, `docs/spec.md`.
 - Relative URLs only (site under /piano/).
 - Audio is never stored or sent. The app plays no sound while it listens.
-- Do not build: server, accounts, ads, tracking, touch-screen playing, framework, build step.
+- Do not build: server, accounts, ads, tracking, touch-screen playing, build step, TypeScript.
 
 ## Changing instructions or the process
 Before editing this file, `docs/meta/`, `plans/README.md` or `.claude/`: use `/change-process`.

@@ -1,6 +1,6 @@
 # 0012 – Plain JavaScript PWA without build step
 
-- **Status:** accepted
+- **Status:** superseded by 0018
 - **Date:** 2026-12-31
 
 ## Context

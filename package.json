@@ -3,9 +3,17 @@
   "private": true,
   "license": "0BSD",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "dev": "node scripts/serve.mjs",
     "test:meta": "node --test --test-reporter=dot tests/meta.test.mjs",
-    "check": "npm run test:meta"
+    "test:unit": "node --test --test-reporter=dot \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node --test --test-reporter=dot \"tests/e2e/*.test.mjs\"",
+    "check": "npm run -s test:meta && npm run -s test:unit && npm run -s test:e2e"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

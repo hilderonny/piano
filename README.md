@@ -2,7 +2,9 @@
 
 Ein Lernspiel für Klavier und Keyboard, für alle Altersgruppen und ohne Vorkenntnisse. Das Smartphone liegt auf dem Keyboard, und die App erkennt über das Mikrofon, welche Töne gespielt werden.
 
-Das Projekt steht am Anfang; spielbar ist noch nichts. Geplant ist eine Web-App, die offline funktioniert, ohne Anmeldung, Werbung und Tracking. Tonaufnahmen werden weder gespeichert noch übertragen.
+Das Projekt steht am Anfang. Bisher gibt es einen Mikrofon-Test, der den gespielten Ton anzeigt: https://hilderonny.github.io/piano/
+
+Daraus wird eine Web-App, die offline funktioniert, ohne Anmeldung, Werbung und Tracking. Tonaufnahmen werden weder gespeichert noch übertragen.
 
 Die fachliche Beschreibung steht in [`docs/spec.md`](docs/spec.md), der Stand in [`docs/status.md`](docs/status.md).
 
@@ -16,4 +18,4 @@ npm run check
 
 ## Lizenz
 
-[0BSD](LICENSE)
+[0BSD](LICENSE). Vue liegt unter der [MIT-Lizenz](app/src/vendor/vue-LICENSE.txt) bei.
