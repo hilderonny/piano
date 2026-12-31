@@ -1,7 +1,7 @@
 # CLAUDE.md – Piano
 
 ## Goal
-Piano learning game for all ages without prior knowledge: offline PWA on GitHub Pages, plain JavaScript, no build step. The phone (main target: iPhone, Safari) lies on the keyboard and recognises played notes by microphone. Progress stays in the browser.
+Piano learning game for all ages without prior knowledge: offline PWA on GitHub Pages, plain JavaScript. The phone (iPhone, Safari) lies on the keyboard and recognises played notes by microphone. Progress stays in the browser.
 Authoritative product spec (German): `docs/spec.md`.
 
 **Start every session by reading `docs/status.md`.** Read other docs only when needed (doc map).
@@ -14,16 +14,16 @@ npm run check    # must be green before a commit (pre-commit hook, CI)
 ## Roles
 - The owner decides goals, scope and everything users see; Claude proposes and implements.
 - Accepted decisions in `docs/decisions/` are binding while implementing.
-- Missing detail: make the smallest sensible assumption, record it as `assumption` (`docs/decisions/README.md`), continue. Ask only if a wrong guess is costly to undo.
+- Missing detail: make the smallest sensible assumption, record it as `assumption` (`docs/decisions/README.md`), continue. Ask only if undoing is costly.
 
 ## Workflow
 0. **Start** (done): `/start-project`, only to rework goal or scope.
 1. **Plan** with the owner: `/plan-milestone` writes `plans/Mx-<name>.md`.
 2. **Implement**: `/implement-plan` (owner: "Setze `plans/Mx-….md` um"), no follow-up questions.
-3. **Close** every session: `/close-session` updates status and docs in the code's commit.
+3. **Close**: `/close-session` updates status and docs in the code's commit.
 4. **Lessons learned** (`LL`, always last): process insights go to `docs/lessons-learned.md` as they come up.
 
-One session per milestone; subagents only for the milestone-end review and broad research (0007).
+One session per milestone; subagents only for milestone-end review and broad research (0007).
 Push directly to `main`, even if a branch is assigned; no pull requests unless asked (0013).
 
 ## Rules
@@ -33,7 +33,7 @@ Push directly to `main`, even if a branch is assigned; no pull requests unless a
 - Language: English for everything Claude reads (code, docs, plans, skills, commits); German for UI, `README.md`, `docs/spec.md`. Terms: `docs/glossary.md`.
 - Relative URLs only (site under /piano/).
 - Audio is never stored or sent. The app plays no sound while it listens.
-- Do not build: server, accounts, ads, tracking, playing on the touch screen, framework, build step.
+- Do not build: server, accounts, ads, tracking, touch-screen playing, framework, build step.
 
 ## Changing instructions or the process
 Before editing this file, `docs/meta/`, `plans/README.md` or `.claude/`: use `/change-process`.
@@ -47,4 +47,4 @@ Before editing this file, `docs/meta/`, `plans/README.md` or `.claude/`: use `/c
 | German term ↔ identifier | `docs/glossary.md` |
 | How a plan must look | `plans/README.md` |
 | How instructions are written, size limits | `docs/meta/authoring.md`, `docs/meta/limits.json` |
-| Finished detail (never required reading) | `docs/archive.md` |
+| Finished detail (optional) | `docs/archive.md` |
