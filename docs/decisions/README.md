@@ -33,3 +33,8 @@ One file per decision: `NNNN-short-title.md` (four digits, no gaps, never renumb
 | [0009](0009-branching-asked-at-start.md) | Branching is asked at the start | accepted |
 | [0010](0010-mockups-for-ui-milestones.md) | UI milestones are planned with mockups stored in the repository | accepted |
 | [0011](0011-claude-projects.md) | Claude projects: the repository is the source | accepted |
+| [0012](0012-plain-js-pwa.md) | Plain JavaScript PWA without build step | accepted |
+| [0013](0013-push-to-main.md) | Push directly to `main` | accepted |
+| [0014](0014-github-pages.md) | Published on GitHub Pages | accepted |
+| [0015](0015-microphone-first.md) | Microphone test comes before the game | accepted |
+| [0016](0016-staff-and-keys.md) | Notes are shown on a staff and on keys, with German names | accepted |

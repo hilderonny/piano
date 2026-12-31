@@ -2,12 +2,10 @@
 
 _Entsteht im Dialog zwischen Auftraggeber und Claude (`/start-project`). Danach ändert Claude es nur auf ausdrücklichen Wunsch._
 
-_Stand: Entwurf. „(Vorschlag)“ heißt: vom Auftraggeber noch nicht bestätigt._
-
 ## Ziel und Nutzer
 Ein Lernspiel für Klavier und Keyboard, das im Browser läuft. Das Smartphone liegt auf dem Keyboard; die App hört über das Mikrofon, welche Töne gespielt werden. Die Prinzipien stammen aus dem Projekt „zehnfinger“.
 
-- **Zielgruppe:** alle Altersgruppen ohne Vorkenntnisse. Einfache Sprache, aber nicht kindlich (Vorschlag).
+- **Zielgruppe:** alle Altersgruppen ohne Vorkenntnisse. Einfache Sprache, aber nicht kindlich.
 - **Instrument:** beliebiges Keyboard, Klang „Piano“, hörbar über Lautsprecher.
 
 ## Funktionen
@@ -16,8 +14,8 @@ Erste Version:
 - Etwa fünf kurze Lektionen, rechte Hand, C bis G, einzelne Töne.
 - Die App zeigt den nächsten Ton als Note und als Taste und wartet, bis er richtig gespielt wird. Sofortige Rückmeldung pro Ton.
 - Die nächste Lektion wird ab etwa 90 % Genauigkeit frei; Sterne pro Lektion; Fortschritt wird gespeichert.
-- Tonnamen deutsch (H statt B) (Vorschlag).
-- Kurze Lieder aus den gelernten Tönen, nur gemeinfreie Melodien (Vorschlag).
+- Tonnamen deutsch (H statt B).
+- Kurze Lieder aus den gelernten Tönen, nur gemeinfreie Melodien.
 
 Später:
 - Rhythmus, größerer Tonumfang, linke Hand, Akkorde.
@@ -27,20 +25,20 @@ Später:
 Belohnt wird Können: keine Streaks, keine Tagesziele, kein Zufall, kein Vergleich mit anderen.
 
 ## Abgrenzung (nicht bauen)
-- Kein Server, keine Benutzerkonten, keine Werbung, kein Tracking (Vorschlag).
+- Kein Server, keine Benutzerkonten, keine Werbung, kein Tracking.
 - Tonaufnahmen werden weder gespeichert noch übertragen.
-- Kein Klavierspielen auf dem Touch-Bildschirm (Vorschlag).
+- Kein Klavierspielen auf dem Touch-Bildschirm.
 
 ## Technische Vorgaben
-- Web-App, offline nutzbar, installierbar. Zielgerät: iPhone mit Safari; andere aktuelle Handys sollen möglichst auch funktionieren (Vorschlag).
-- Einfaches JavaScript ohne Framework und Build-Schritt, wie in zehnfinger (Vorschlag).
-- Fortschritt nur lokal im Browser; Export und Import als Datei (Vorschlag).
-- Veröffentlichung über GitHub Pages (Vorschlag); das Mikrofon braucht eine HTTPS-Adresse.
+- Web-App, offline nutzbar, installierbar. Zielgerät: iPhone mit Safari; andere aktuelle Handys sollen möglichst auch funktionieren.
+- Einfaches JavaScript ohne Framework und Build-Schritt, wie in zehnfinger.
+- Fortschritt nur lokal im Browser; Export und Import als Datei.
+- Veröffentlichung über GitHub Pages; das Mikrofon braucht eine HTTPS-Adresse.
 - Während die App auf Töne wartet, spielt sie selbst keine Töne ab, damit sie sich nicht selbst hört.
 - Risiko: Das iPhone kann den Mikrofonton wie Sprache filtern. Deshalb wird die Tonerkennung vor allem anderen auf dem echten Gerät geprüft.
 
 ## Ausbaustufen
-Vorschlag; jede Stufe endet mit etwas Benutzbarem.
+Jede Stufe endet mit etwas Benutzbarem. Vor der Umsetzung jeder Stufe gibt der Auftraggeber Mockups frei. Stand der Arbeit: `docs/status.md`.
 1. Mikrofon-Test auf dem iPhone: gespielten Ton anzeigen.
 2. Erste spielbare Lektion C bis G mit Rückmeldung.
 3. Fünf Lektionen mit Freischalten, Sternen und gespeichertem Fortschritt.
