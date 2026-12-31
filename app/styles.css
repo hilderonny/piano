@@ -1,4 +1,4 @@
-/* Landscape and light only (decision 0017). Layout is binding: plans/M1-mockups/. */
+/* Landscape and light only (decision 0017). Layout is binding: plans/M1-mockups/, plans/M2-mockups/. */
 :root {
   --bg: #EFF1EE;
   --text: #1A1D1B;
@@ -9,6 +9,7 @@
   --white-key: #FFFFFF;
   --black-key: #1A1D1B;
   --pressed: #BFE3D3;
+  --wrong: #F2C9CF;
   color-scheme: light only;
 }
 * { box-sizing: border-box; margin: 0; }
@@ -27,7 +28,7 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .split, .live { padding: 14px max(56px, env(safe-area-inset-right)) 14px max(56px, env(safe-area-inset-left)); max-width: 1100px; margin: 0 auto; width: 100%; }
 .split { min-height: 100dvh; display: grid; grid-template-columns: 1fr 270px; gap: 44px; align-items: center; }
 
-.listening { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.listening { position: relative; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 .live { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px 1fr 190px; gap: 16px; align-items: center; }
 .status { display: flex; align-items: center; gap: 9px; font-weight: 700; }
 .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
@@ -46,6 +47,18 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .black { position: absolute; top: 0; width: 4%; height: 60%; transform: translateX(-50%); background: var(--black-key); border-radius: 0 0 3px 3px; }
 .white.pressed { background: var(--pressed); font-weight: 700; }
 .black.pressed { background: var(--accent); }
+.white.wrong { background: var(--wrong); color: var(--felt); font-weight: 700; }
+.black.wrong { background: var(--felt); }
+
+.task { flex: 1; min-height: 0; padding: 14px max(56px, env(safe-area-inset-right)) 8px max(56px, env(safe-area-inset-left)); max-width: 1100px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center; }
+.say { font-size: 22px; font-weight: 700; line-height: 1.2; margin-top: 14px; min-height: 54px; }
+.say.bad { color: var(--felt); }
+.row { width: 100%; max-height: 100%; }
+
+.buttons { display: grid; gap: 12px; }
+button.plain { background: none; color: var(--text); border: 1.5px solid var(--line); }
+button.close { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; padding: 0; background: none; color: var(--muted); font-size: 28px; font-weight: 400; line-height: 1; }
+.score { font-size: 64px; font-weight: 700; line-height: 1; margin: 4px 0 8px; }
 
 .turn { display: none; }
 @media (orientation: portrait) {

@@ -4,9 +4,11 @@
 
 | Path | Role |
 |---|---|
-| `app/src/main.js` | root Vue component with all M1 views, registers the service worker |
-| `app/src/use-listening.js` | reactive state and measuring loop |
-| `app/src/piano-keys.js`, `note-staff.js` | display components, take a MIDI number |
+| `app/src/main.js` | root Vue component: chooses the view, start, result and error pages, registers the service worker |
+| `app/src/lesson-view.js`, `test-view.js` | running lesson, microphone test |
+| `app/src/lesson-run.js`, `lessons.js` | pure rules of a lesson pass (0020), lesson contents |
+| `app/src/use-listening.js` | reactive microphone state, measuring loop, reports played notes |
+| `app/src/piano-keys.js`, `note-staff.js`, `note-row.js` | display components, take MIDI numbers |
 | `app/src/notes.js`, `pitch-detector.js`, `note-tracker.js` | pure logic, no browser API |
 | `app/src/microphone.js` | the only module that touches microphone and Web Audio |
 | `app/src/vendor/` | Vue browser build and licence; update by copying `dist/vue.esm-browser.prod.js` from the npm package |

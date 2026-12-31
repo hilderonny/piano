@@ -10,3 +10,6 @@ German domain term ↔ identifier ↔ UI label. Add a row whenever a new domain 
 | Zuletzt gehört | `heard` | Zuletzt gehört | The last recognised notes |
 | Lautstärke | `level` | – | Loudness of the microphone signal (RMS) |
 | Sicherheit | `clarity` | sicher / unsicher erkannt | How periodic the signal is, 0–1 |
+| Lektion | `LESSONS` | Lektion 1 | Title and notes in playing order |
+| Durchgang | `run` | – | One pass through a lesson |
+| verpasster Ton | `missed` | – | Note not right at the first try |

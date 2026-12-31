@@ -1,4 +1,4 @@
-// Vue state of the microphone test: which view is shown and what was heard.
+// Vue state of the microphone: whether it listens and what was heard.
 import { onBeforeUnmount, reactive } from './vendor/vue.esm-browser.prod.js';
 import { isBlocked, openMicrophone } from './microphone.js';
 import { frequencyToMidi } from './notes.js';
@@ -12,9 +12,10 @@ const SURE_CLARITY = 0.95;
 /** Level bar: -60 dB → 0 %, -10 dB → 100 %. */
 const levelPercent = (level) => Math.max(0, Math.min(100, (20 * Math.log10(level || 1e-6) + 60) * 2));
 
-export function useListening() {
+/** @param {(midi: number) => void} onNote called for every played note */
+export function useListening(onNote) {
   const state = reactive({
-    view: 'start', // start | listening | blocked | unavailable
+    status: 'off', // off | listening | blocked | unavailable
     level: 0,
     note: null, // { midi, frequency, clarity, sure }
     heard: [], // [{ id, midi }], newest last
@@ -44,34 +45,38 @@ export function useListening() {
       state.note = { midi: midi ?? state.note.midi, frequency: Math.round(frequency), clarity, sure: clarity >= SURE_CLARITY };
       if (midi === null) return;
       state.heard = [...state.heard, { id: id++, midi }].slice(-HEARD_COUNT);
+      onNote(midi);
     };
     frame = requestAnimationFrame(step);
   }
 
-  function stop(view) {
+  function stop() {
     cancelAnimationFrame(frame);
     microphone?.close();
     microphone = null;
     wakeLock?.release().catch(() => {});
     wakeLock = null;
-    state.view = view;
+    state.status = 'off';
   }
 
   /** The phone lies untouched while playing, so keep the screen on. */
   async function keepAwake() {
-    wakeLock = (await navigator.wakeLock?.request('screen').catch(() => null)) ?? null;
+    const user = microphone;
+    const lock = (await navigator.wakeLock?.request('screen').catch(() => null)) ?? null;
+    if (user && user === microphone) wakeLock = lock;
+    else lock?.release().catch(() => {}); // closed while the request was pending
   }
 
   async function start() {
     if (opening || microphone) return;
     opening = true;
     try {
-      microphone = await openMicrophone(() => stop('start'));
-      Object.assign(state, { view: 'listening', level: 0, note: null, heard: [] });
+      microphone = await openMicrophone(stop);
+      Object.assign(state, { status: 'listening', level: 0, note: null, heard: [] });
       keepAwake();
       listen();
     } catch (error) {
-      state.view = isBlocked(error) ? 'blocked' : 'unavailable';
+      state.status = isBlocked(error) ? 'blocked' : 'unavailable';
     } finally {
       opening = false;
     }
@@ -86,8 +91,8 @@ export function useListening() {
   document.addEventListener('visibilitychange', onVisible);
   onBeforeUnmount(() => {
     document.removeEventListener('visibilitychange', onVisible);
-    stop('start');
+    stop();
   });
 
-  return { state, start };
+  return { state, start, stop };
 }

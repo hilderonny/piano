@@ -6,7 +6,7 @@ _Read at the start of every session, updated at the end (`/close-session`). Curr
 | # | Milestone | Plan | State |
 |---|---|---|---|
 | M1 | Microphone test on the iPhone: show the played note (0015) | [M1-microphone-test](../plans/M1-microphone-test.md) | done |
-| M2 | First playable lesson C to G with feedback per note | – | idea |
+| M2 | First playable lesson C to G with feedback per note | [M2-first-lesson](../plans/M2-first-lesson.md) | in progress |
 | M3 | Five lessons: unlocking, stars, saved progress | – | idea |
 | M4 | First songs (public domain) | – | idea |
 | M5 | Link the project from hilderonny.github.io (separate session, 0008) | – | idea |
@@ -16,5 +16,5 @@ _Read at the start of every session, updated at the end (`/close-session`). Curr
 Only work list, every idea a row, in order (0005); `LL` stays last (0006). States: idea · planned · in progress · done.
 
 ## Now
-Live at https://hilderonny.github.io/piano/ ; every green push to `main` deploys. The owner confirmed on 2026-12-31 that recognition works on the iPhone. M2 is being planned: draft mockups in `plans/M2-mockups/`, waiting for approval.
+Live at https://hilderonny.github.io/piano/ ; every green push to `main` deploys. The owner confirmed on 2026-12-31 that recognition works on the iPhone. M2 is built; open: the owner plays the lesson on the iPhone (last acceptance box). Then plan M3, mockups first.
 - Playwright is pinned to the cloud container's browser (1.63.0).

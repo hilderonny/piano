@@ -40,6 +40,18 @@ test('the same key played again counts again, with and without a pause', () => {
   for (let offset = 0; offset < 1600; offset += 200) assert.deepEqual(play([pianoTone(64), pianoTone(64)], offset), [64, 64]);
 });
 
+test('a held key that rings on after the next one is not played again', () => {
+  const held = pianoTone(60, { seconds: 2.5 });
+  const next = pianoTone(64, { seconds: 0.7, gain: 0.4 });
+  const fade = (i) => Math.min(1, (next.length - i) / 2400); // the damper stops it within 50 ms
+  const mixed = held.map((s, i) => s + (i >= 38400 && i < 38400 + next.length ? next[i - 38400] * fade(i - 38400) : 0));
+  for (let offset = 0; offset < 1600; offset += 200) assert.deepEqual(play([mixed], offset), [60, 64], `offset ${offset}`);
+});
+
+test('going back to the note before counts when it is struck', () => {
+  for (let offset = 0; offset < 1600; offset += 200) assert.deepEqual(play([62, 64, 62].map((midi) => pianoTone(midi)), offset), [62, 64, 62]);
+});
+
 test('quiet background noise is not a note', () => {
   assert.deepEqual(play([silence.map((_, i) => 0.001 * Math.sin(i / 20))]), []);
 });

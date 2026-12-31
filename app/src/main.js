@@ -1,52 +1,60 @@
-import { computed, createApp } from './vendor/vue.esm-browser.prod.js';
-import { foldIntoRange, noteName } from './notes.js';
-import { NoteStaff } from './note-staff.js';
-import { PianoKeys } from './piano-keys.js';
+import { computed, createApp, ref, shallowRef } from './vendor/vue.esm-browser.prod.js';
+import { isFinished, playNote, rightAtFirstTry, startRun } from './lesson-run.js';
+import { LessonView } from './lesson-view.js';
+import { LESSONS } from './lessons.js';
+import { TestView } from './test-view.js';
 import { useListening } from './use-listening.js';
 
 const App = {
-  components: { NoteStaff, PianoKeys },
+  components: { LessonView, TestView },
   setup() {
-    const { state, start } = useListening();
-    const shown = computed(() => (state.note ? foldIntoRange(state.note.midi) : null));
-    const measure = computed(() => (state.note ? `${state.note.frequency} Hz, ${state.note.sure ? 'sicher' : 'unsicher'} erkannt` : ''));
-    const octaveHint = computed(() => {
-      const octaves = shown.value?.octaves ?? 0;
-      if (!octaves) return '';
-      return `Klingt ${Math.abs(octaves)} ${Math.abs(octaves) === 1 ? 'Oktave' : 'Oktaven'} ${octaves < 0 ? 'tiefer' : 'höher'}`;
+    const lesson = LESSONS[0];
+    const mode = ref('lesson'); // lesson | test: what the open microphone is used for
+    const run = shallowRef(startRun(lesson.notes));
+    const { state, start, stop } = useListening((midi) => {
+      if (mode.value === 'lesson') run.value = playNote(run.value, midi);
     });
-    return { state, start, shown, measure, octaveHint, noteName };
+    const view = computed(() => {
+      if (state.status !== 'listening') return state.status === 'off' ? 'start' : state.status;
+      if (mode.value === 'test') return 'test';
+      return isFinished(run.value) ? 'result' : 'lesson';
+    });
+    const open = (next) => {
+      mode.value = next;
+      run.value = startRun(lesson.notes);
+      start(); // keeps an already open microphone
+    };
+    return { lesson, mode, run, state, view, open, stop, rightAtFirstTry };
   },
   template: `
     <main class="wide">
-      <div v-if="state.view === 'listening'" class="listening">
-        <div class="live">
-          <div>
-            <div class="status"><span class="dot"></span>Ich höre zu</div>
-            <div class="level"><i :style="{ transform: 'scaleX(' + state.level / 100 + ')' }"></i></div>
-            <div class="small">{{ measure }}</div>
-            <div v-if="octaveHint" class="small">{{ octaveHint }}</div>
-          </div>
-          <div v-if="shown" class="note">
-            <div class="big" :class="{ long: noteName(shown.midi).length > 1 }" role="status">{{ noteName(shown.midi) }}</div>
-            <NoteStaff :midi="shown.midi" />
-          </div>
-          <div v-else class="wait">Spiel eine einzelne Taste.</div>
-          <div>
-            <div class="small">Zuletzt gehört</div>
-            <div class="heard"><span v-if="!state.heard.length">–</span><span v-for="note in state.heard" :key="note.id">{{ noteName(note.midi) }}</span></div>
-          </div>
+      <LessonView v-if="view === 'lesson'" :title="lesson.title" :run="run" @close="stop" />
+      <TestView v-else-if="view === 'test'" :state="state" @close="stop" />
+      <div v-else-if="view === 'start'" class="split">
+        <div>
+          <div class="brand">Piano</div>
+          <h1>Deine ersten fünf Töne</h1>
+          <p>Du spielst C, D, E, F und G mit der rechten Hand. Das Handy zeigt dir jeden Ton und wartet, bis du ihn spielst.</p>
         </div>
-        <PianoKeys :pressed="shown?.midi" />
+        <div class="buttons">
+          <button type="button" @click="open('lesson')">Lektion starten</button>
+          <button type="button" class="plain" @click="open('test')">Mikrofon testen</button>
+        </div>
+      </div>
+      <div v-else-if="view === 'result'" class="split">
+        <div role="status">
+          <div class="brand">{{ lesson.title }}</div>
+          <h1>Geschafft!</h1>
+          <div class="score">{{ rightAtFirstTry(run) }} von {{ run.notes.length }}</div>
+          <p>Töne hast du auf Anhieb richtig gespielt.</p>
+        </div>
+        <div class="buttons">
+          <button type="button" @click="open('lesson')">Noch einmal spielen</button>
+          <button type="button" class="plain" @click="stop">Zum Start</button>
+        </div>
       </div>
       <div v-else class="split">
-        <div v-if="state.view === 'start'">
-          <div class="brand">Piano</div>
-          <h1>Hört dein Handy das Klavier?</h1>
-          <p>Leg das Handy quer auf dein Keyboard. Stell den Klang „Piano“ ein und mach die Lautsprecher an.</p>
-          <p>Der Ton wird nur auf deinem Handy ausgewertet. Nichts wird gespeichert oder verschickt.</p>
-        </div>
-        <div v-else-if="state.view === 'blocked'">
+        <div v-if="view === 'blocked'">
           <div class="brand">Piano</div>
           <h1>Das Mikrofon ist gesperrt</h1>
           <p>So erlaubst du es in Safari:</p>
@@ -61,7 +69,7 @@ const App = {
           <h1>Das Mikrofon startet nicht</h1>
           <p>Schließ andere Apps, die das Mikrofon benutzen. Hilft das nicht, beende Safari ganz und öffne die Seite neu.</p>
         </div>
-        <button type="button" @click="start">{{ state.view === 'start' ? 'Mikrofon einschalten' : 'Noch einmal versuchen' }}</button>
+        <button type="button" @click="open(mode)">Noch einmal versuchen</button>
       </div>
     </main>
     <div class="turn">
