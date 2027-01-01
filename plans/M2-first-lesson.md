@@ -31,4 +31,4 @@ Architecture overview, glossary, README, status.
 - [x] `npm run check` green
 - [x] Checked in the running app
 - [x] Docs and `docs/status.md` updated in the same commit
-- [ ] The owner has played the lesson on the iPhone
+- [x] The owner has played the lesson on the iPhone
