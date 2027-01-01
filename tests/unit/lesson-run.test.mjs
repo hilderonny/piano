@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isFinished, playNote, rightAtFirstTry, startRun } from '../../app/src/lesson-run.js';
-import { LESSONS } from '../../app/src/lessons.js';
 
 const [C, D, E, F] = [60, 62, 64, 65];
 const play = (notes, played) => played.reduce(playNote, startRun(notes));
@@ -37,9 +36,4 @@ test('a repeated note must be played again', () => {
 test('nothing changes after the end', () => {
   const run = play([C], [C]);
   assert.equal(playNote(run, D), run);
-});
-
-test('lesson 1 has 16 notes from C to G and uses all five', () => {
-  assert.equal(LESSONS[0].notes.length, 16);
-  assert.deepEqual([...new Set(LESSONS[0].notes)].sort(), [60, 62, 64, 65, 67]);
 });

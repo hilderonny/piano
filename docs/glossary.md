@@ -13,3 +13,8 @@ German domain term ↔ identifier ↔ UI label. Add a row whenever a new domain 
 | Lektion | `LESSONS` | Lektion 1 | Title and notes in playing order |
 | Durchgang | `run` | – | One pass through a lesson |
 | verpasster Ton | `missed` | – | Note not right at the first try |
+| Fortschritt | `progress` | – | Saved stars and whether the posture page was seen |
+| Haltung | `posture` | Haltung | Page on sitting and hand position |
+| Fingersatz | `finger` | 1, Daumen … | Number and name of the finger for a note |
+| Übersicht | `overview` | Deine Lektionen | Page with all lessons |
+| freigeschaltet | `unlocked` | Gesperrt / Starten | Whether a lesson can be played |

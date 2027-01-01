@@ -42,3 +42,5 @@ One file per decision: `NNNN-short-title.md` (four digits, no gaps, never renumb
 | [0018](0018-vue-without-build.md) | Vue as ES module, no build step, no TypeScript | accepted |
 | [0019](0019-microphone-test-details.md) | Details of the microphone test | assumption |
 | [0020](0020-lesson-rules.md) | Rules of the first lesson | assumption |
+| [0021](0021-lessons-stars-progress.md) | Five lessons, stars, finger numbers, saved progress | accepted |
+| [0022](0022-lesson-five-hint-and-storage.md) | Hint in the reading lesson, storage details | assumption |

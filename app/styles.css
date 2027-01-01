@@ -1,4 +1,4 @@
-/* Landscape and light only (decision 0017). Layout is binding: plans/M1-mockups/, plans/M2-mockups/. */
+/* Landscape and light only (decision 0017). Layout is binding: plans/M1-mockups/, plans/M2-mockups/, plans/M3-mockups/. */
 :root {
   --bg: #EFF1EE;
   --text: #1A1D1B;
@@ -10,6 +10,7 @@
   --black-key: #1A1D1B;
   --pressed: #BFE3D3;
   --wrong: #F2C9CF;
+  --star: #C98A12;
   color-scheme: light only;
 }
 * { box-sizing: border-box; margin: 0; }
@@ -43,7 +44,8 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .heard { display: flex; gap: 12px; font-size: 24px; font-weight: 700; margin-top: 2px; white-space: nowrap; }
 
 .keys { position: relative; display: flex; height: min(47dvh, 300px); border-top: 7px solid var(--felt); margin: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-.white { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; background: var(--white-key); border: 1px solid var(--line); border-top: 0; font-size: 18px; }
+.white { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; background: var(--white-key); border: 1px solid var(--line); border-top: 0; font-size: 18px; }
+.white em { position: absolute; bottom: 38px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-style: normal; font-weight: 700; }
 .black { position: absolute; top: 0; width: 4%; height: 60%; transform: translateX(-50%); background: var(--black-key); border-radius: 0 0 3px 3px; }
 .white.pressed { background: var(--pressed); font-weight: 700; }
 .black.pressed { background: var(--accent); }
@@ -51,14 +53,40 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .black.wrong { background: var(--felt); }
 
 .task { flex: 1; min-height: 0; padding: 14px max(56px, env(safe-area-inset-right)) 8px max(56px, env(safe-area-inset-left)); max-width: 1100px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center; }
-.say { font-size: 22px; font-weight: 700; line-height: 1.2; margin-top: 14px; min-height: 54px; }
+.say { font-size: 22px; font-weight: 700; line-height: 1.2; margin-top: 10px; }
 .say.bad { color: var(--felt); }
 .row { width: 100%; max-height: 100%; }
 
 .buttons { display: grid; gap: 12px; }
 button.plain { background: none; color: var(--text); border: 1.5px solid var(--line); }
 button.close { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; padding: 0; background: none; color: var(--muted); font-size: 28px; font-weight: 400; line-height: 1; }
-.score { font-size: 64px; font-weight: 700; line-height: 1; margin: 4px 0 8px; }
+.stars { letter-spacing: 2px; font-size: 22px; line-height: 1; color: var(--star); }
+.stars i { font-style: normal; color: var(--line); }
+.stars.large { font-size: 58px; margin: 2px 0 10px; }
+
+.posture { height: 100dvh; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 34px; align-items: center; padding: 14px max(56px, env(safe-area-inset-right)) 0 max(56px, env(safe-area-inset-left)); }
+.posture ul { padding-left: 20px; margin-bottom: 14px; }
+.posture li { margin: 4px 0; }
+.posture button { padding: 13px 26px; }
+.posture svg { align-self: end; display: block; height: min(300px, 88dvh, 36vw); width: auto; }
+@media (max-width: 740px) {
+  .posture { font-size: 15px; gap: 20px; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+  .posture h1 { font-size: 24px; }
+}
+
+.overview { height: 100dvh; max-height: 440px; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; padding: 24px max(56px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(56px, env(safe-area-inset-left)); }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.top h1 { margin: 0; }
+.links { display: flex; gap: 4px; margin-right: -10px; }
+.links button { background: none; color: var(--accent); font-size: 16px; padding: 10px; }
+.path { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 16px; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 16px 12px; font-size: 16px; line-height: 1.25; background: var(--white-key); color: var(--text); border: 1.5px solid var(--line); }
+.tile b { font-size: 34px; line-height: 1; }
+.tile span { margin-top: 10px; }
+.tile .foot { margin-top: auto; font-weight: 400; }
+.tile.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tile.locked { background: none; color: var(--muted); cursor: default; }
+.tile.locked span { font-weight: 400; }
 
 .turn { display: none; }
 @media (orientation: portrait) {

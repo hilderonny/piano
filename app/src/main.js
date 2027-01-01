@@ -2,57 +2,69 @@ import { computed, createApp, ref, shallowRef } from './vendor/vue.esm-browser.p
 import { isFinished, playNote, rightAtFirstTry, startRun } from './lesson-run.js';
 import { LessonView } from './lesson-view.js';
 import { LESSONS } from './lessons.js';
+import { OverviewView } from './overview-view.js';
+import { PostureView } from './posture-view.js';
+import { isUnlocked, recordStars, starsFor } from './progress.js';
+import { ResultView } from './result-view.js';
+import { loadProgress, saveProgress } from './storage.js';
 import { TestView } from './test-view.js';
 import { useListening } from './use-listening.js';
 
 const App = {
-  components: { LessonView, TestView },
+  components: { LessonView, OverviewView, PostureView, ResultView, TestView },
   setup() {
-    const lesson = LESSONS[0];
+    const progress = shallowRef(loadProgress());
+    const page = ref(progress.value.postureSeen ? 'overview' : 'posture'); // shown while the microphone is off
     const mode = ref('lesson'); // lesson | test: what the open microphone is used for
-    const run = shallowRef(startRun(lesson.notes));
+    const index = ref(0);
+    const lesson = computed(() => LESSONS[index.value]);
+    const run = shallowRef(startRun(lesson.value.notes));
+    const unlocked = ref(false); // the last pass opened the next lesson
+
+    const update = (next) => {
+      progress.value = next;
+      saveProgress(next);
+    };
+    const finish = () => {
+      const wasOpen = isUnlocked(progress.value, index.value + 1);
+      update(recordStars(progress.value, index.value, starsFor(rightAtFirstTry(run.value), run.value.notes.length)));
+      unlocked.value = !wasOpen && isUnlocked(progress.value, index.value + 1);
+    };
     const { state, start, stop } = useListening((midi) => {
-      if (mode.value === 'lesson') run.value = playNote(run.value, midi);
+      if (mode.value !== 'lesson' || isFinished(run.value)) return;
+      run.value = playNote(run.value, midi);
+      if (isFinished(run.value)) finish();
     });
+
     const view = computed(() => {
-      if (state.status !== 'listening') return state.status === 'off' ? 'start' : state.status;
+      if (state.status !== 'listening') return state.status === 'off' ? page.value : state.status;
       if (mode.value === 'test') return 'test';
       return isFinished(run.value) ? 'result' : 'lesson';
     });
-    const open = (next) => {
-      mode.value = next;
-      run.value = startRun(lesson.notes);
+    const openLesson = (next) => {
+      mode.value = 'lesson';
+      index.value = next;
+      run.value = startRun(lesson.value.notes);
       start(); // keeps an already open microphone
     };
-    return { lesson, mode, run, state, view, open, stop, rightAtFirstTry };
+    const openTest = () => {
+      mode.value = 'test';
+      start();
+    };
+    const postureDone = () => {
+      page.value = 'overview';
+      if (!progress.value.postureSeen) update({ ...progress.value, postureSeen: true });
+    };
+    const nextOpen = computed(() => isUnlocked(progress.value, index.value + 1));
+    return { progress, page, index, lesson, run, unlocked, nextOpen, state, view, start, stop, openLesson, openTest, postureDone, rightAtFirstTry };
   },
   template: `
     <main class="wide">
-      <LessonView v-if="view === 'lesson'" :title="lesson.title" :run="run" @close="stop" />
+      <LessonView v-if="view === 'lesson'" :title="'Lektion ' + (index + 1)" :run="run" :show-key="lesson.showKey" @close="stop" />
+      <ResultView v-else-if="view === 'result'" :index="index" :right="rightAtFirstTry(run)" :total="run.notes.length" :next-open="nextOpen" :unlocked="unlocked" @lesson="openLesson" @overview="stop" />
       <TestView v-else-if="view === 'test'" :state="state" @close="stop" />
-      <div v-else-if="view === 'start'" class="split">
-        <div>
-          <div class="brand">Piano</div>
-          <h1>Deine ersten fünf Töne</h1>
-          <p>Du spielst C, D, E, F und G mit der rechten Hand. Das Handy zeigt dir jeden Ton und wartet, bis du ihn spielst.</p>
-        </div>
-        <div class="buttons">
-          <button type="button" @click="open('lesson')">Lektion starten</button>
-          <button type="button" class="plain" @click="open('test')">Mikrofon testen</button>
-        </div>
-      </div>
-      <div v-else-if="view === 'result'" class="split">
-        <div role="status">
-          <div class="brand">{{ lesson.title }}</div>
-          <h1>Geschafft!</h1>
-          <div class="score">{{ rightAtFirstTry(run) }} von {{ run.notes.length }}</div>
-          <p>Töne hast du auf Anhieb richtig gespielt.</p>
-        </div>
-        <div class="buttons">
-          <button type="button" @click="open('lesson')">Noch einmal spielen</button>
-          <button type="button" class="plain" @click="stop">Zum Start</button>
-        </div>
-      </div>
+      <PostureView v-else-if="view === 'posture'" @done="postureDone" />
+      <OverviewView v-else-if="view === 'overview'" :progress="progress" @lesson="openLesson" @test="openTest" @posture="page = 'posture'" />
       <div v-else class="split">
         <div v-if="view === 'blocked'">
           <div class="brand">Piano</div>
@@ -69,7 +81,7 @@ const App = {
           <h1>Das Mikrofon startet nicht</h1>
           <p>Schließ andere Apps, die das Mikrofon benutzen. Hilft das nicht, beende Safari ganz und öffne die Seite neu.</p>
         </div>
-        <button type="button" @click="open(mode)">Noch einmal versuchen</button>
+        <button type="button" @click="start">Noch einmal versuchen</button>
       </div>
     </main>
     <div class="turn">

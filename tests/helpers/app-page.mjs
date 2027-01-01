@@ -7,8 +7,9 @@ import { chromium } from 'playwright';
 import { serve } from '../../scripts/serve.mjs';
 import { concat, pianoTone, toWav } from './piano-tone.mjs';
 
-/** @param {{melody?: number[], seconds?: number, viewport?: {width: number, height: number}}} options melody plays once after a second of silence */
-export async function withApp({ melody, seconds = 0.6, viewport = { width: 844, height: 340 } }, run) {
+/** @param {{progress?: object | null, melody?: number[], seconds?: number, viewport?: {width: number, height: number}}} options
+ *   progress: saved data, null = first start; melody plays once after a second of silence */
+export async function withApp({ progress = { version: 1, postureSeen: true, stars: {} }, melody, seconds = 0.6, viewport = { width: 844, height: 340 } }, run) {
   const folder = mkdtempSync(join(tmpdir(), 'piano-'));
   const args = [];
   if (melody) {
@@ -23,6 +24,8 @@ export async function withApp({ melody, seconds = 0.6, viewport = { width: 844, 
     const page = await browser.newPage({ viewport });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    // Only for the first load, so a reload shows what the app saved.
+    if (progress) await page.addInitScript((text) => localStorage.getItem('piano.progress') ?? localStorage.setItem('piano.progress', text), JSON.stringify(progress));
     await page.goto(`http://localhost:${server.address().port}/piano/`);
     await run(page);
     assert.deepEqual(errors, []);

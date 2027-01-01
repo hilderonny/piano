@@ -12,7 +12,7 @@ test('microphone test: played tones appear by name, on staff and keys', async ()
     assert.equal(await page.locator('.staff ellipse').count(), 1);
     await shot(page, 'test');
     await page.getByRole('button', { name: 'Beenden' }).click();
-    await page.getByRole('button', { name: 'Lektion starten' }).waitFor();
+    await page.getByRole('button', { name: 'Starten' }).waitFor();
   });
 });
 
@@ -24,7 +24,7 @@ test('a blocked microphone shows how to allow it', async () => {
         throw new DOMException('denied', 'NotAllowedError');
       };
     });
-    await page.getByRole('button', { name: 'Lektion starten' }).click();
+    await page.getByRole('button', { name: 'Starten' }).click();
     await page.getByRole('heading', { name: 'Das Mikrofon ist gesperrt' }).waitFor();
     assert.ok(await page.getByRole('button', { name: 'Noch einmal versuchen' }).isVisible());
   });
@@ -43,6 +43,6 @@ test('the app opens offline after the first visit', async () => {
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     await page.context().setOffline(true);
     await page.reload();
-    await page.getByRole('button', { name: 'Lektion starten' }).waitFor();
+    await page.getByRole('button', { name: 'Starten' }).waitFor();
   });
 });

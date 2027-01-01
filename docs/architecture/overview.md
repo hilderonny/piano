@@ -4,11 +4,12 @@
 
 | Path | Role |
 |---|---|
-| `app/src/main.js` | root Vue component: chooses the view, start, result and error pages, registers the service worker |
-| `app/src/lesson-view.js`, `test-view.js` | running lesson, microphone test |
-| `app/src/lesson-run.js`, `lessons.js` | pure rules of a lesson pass (0020), lesson contents |
+| `app/src/main.js` | root Vue component: chooses the view, error pages, registers the service worker |
+| `app/src/posture-view.js`, `overview-view.js`, `lesson-view.js`, `result-view.js`, `test-view.js` | one view each |
+| `app/src/lesson-run.js`, `lessons.js` | pure rules of a lesson pass (0020), lesson contents and fingers |
+| `app/src/progress.js`, `storage.js` | pure star and unlocking rules (0021), saving in `localStorage` (0022) |
 | `app/src/use-listening.js` | reactive microphone state, measuring loop, reports played notes |
-| `app/src/piano-keys.js`, `note-staff.js`, `note-row.js` | display components, take MIDI numbers |
+| `app/src/piano-keys.js`, `note-staff.js`, `note-row.js`, `star-row.js` | display components, mostly take MIDI numbers |
 | `app/src/notes.js`, `pitch-detector.js`, `note-tracker.js` | pure logic, no browser API |
 | `app/src/microphone.js` | the only module that touches microphone and Web Audio |
 | `app/src/vendor/` | Vue browser build and licence; update by copying `dist/vue.esm-browser.prod.js` from the npm package |

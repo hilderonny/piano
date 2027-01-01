@@ -15,12 +15,12 @@ Erste Version:
 - Die App zeigt den nächsten Ton als Note und als Taste und wartet, bis er richtig gespielt wird. Sofortige Rückmeldung pro Ton.
 - Die nächste Lektion wird ab etwa 90 % Genauigkeit frei; Sterne pro Lektion; Fortschritt wird gespeichert.
 - Tonnamen deutsch (H statt B).
+- Haltungsseite beim ersten Start, später jederzeit aufrufbar. Die Lektionen zeigen die Fingernummern der rechten Hand (1 = Daumen auf C bis 5 auf G); überprüfen kann die App sie nicht.
 - Kurze Lieder aus den gelernten Tönen, nur gemeinfreie Melodien.
 
 Später:
 - Rhythmus, größerer Tonumfang, linke Hand, Akkorde.
 - Statistik und „Schwachstellen üben“, Rekorde und Meisterung.
-- Anzeige des Fingersatzes; überprüfen kann die App ihn nicht.
 
 Belohnt wird Können: keine Streaks, keine Tagesziele, kein Zufall, kein Vergleich mit anderen.
 
